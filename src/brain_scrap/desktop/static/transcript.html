@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Transcrição rápida · Brain-Scrap</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/transcript.css">
+  <script src="/static/transcript.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a href="/" class="brand"><span class="mark" aria-hidden="true">✳</span><strong>Brain-Scrap</strong></a>
+      <a class="back" href="/">← Voltar ao painel</a>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>Transcrição rápida</h1>
+        <kbd id="shortcut" hidden></kbd>
+      </div>
+      <p>Copie o texto ou baixe um TXT. Esta tela não cria uma nota no Obsidian.</p>
+      <section class="source" aria-label="Fonte da transcrição">
+        <div class="switch" role="group" aria-label="Tipo de entrada">
+          <button id="by-url" type="button" aria-pressed="true" aria-controls="link-form">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+            Link do vídeo
+          </button>
+          <button id="by-file" type="button" aria-pressed="false" aria-controls="file-panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            Arquivo
+          </button>
+        </div>
+        <form id="link-form">
+          <div class="input-row">
+            <input id="url" type="url" placeholder="Cole um link do YouTube ou de um Reel do Instagram" required
+                   aria-label="Link do YouTube ou de um Reel do Instagram" maxlength="4096" autocomplete="off" spellcheck="false">
+            <button type="submit" class="primary" id="get">Buscar transcrição</button>
+          </div>
+          <p class="hint">Busca primeiro nas suas notas e depois nas legendas públicas do YouTube.</p>
+        </form>
+        <div id="file-panel" hidden>
+          <label class="drop" id="drop">
+            <input id="file" type="file" accept=".mp3,.mp4,.m4a,.wav,.ogg,.webm,.mkv,.mov,.flac,.aac,.srt,.vtt">
+            <strong id="file-name">Escolher arquivo ou arrastar para cá</strong>
+            <span>Vídeo ou áudio até 1 GB · Legendas SRT ou VTT até 5 MB</span>
+          </label>
+        </div>
+        <div class="audio" id="audio-panel">
+          <button id="audio" type="button" aria-describedby="provider" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg>
+            Transcrever áudio
+          </button>
+          <p class="hint" id="provider">Verificando o provedor de transcrição…</p>
+        </div>
+      </section>
+      <div id="status" role="status" aria-live="polite"></div>
+      <section id="result" aria-labelledby="result-title" hidden>
+        <div class="tools">
+          <div><h2 id="result-title">Transcrição</h2><p class="hint" id="origin"></p></div>
+          <div class="buttons">
+            <button id="download" type="button">Baixar TXT</button>
+            <button id="copy" type="button" class="primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+              Copiar texto
+            </button>
+          </div>
+        </div>
+        <textarea id="text" aria-label="Texto da transcrição" readonly rows="12" spellcheck="false"></textarea>
+        <div class="bottom"><button id="fresh" type="button" hidden>Buscar legendas atuais no YouTube</button>
+          <button id="clear" type="button">Limpar</button></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

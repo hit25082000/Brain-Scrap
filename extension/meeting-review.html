@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisar reunião · Brain-Scrap</title>
+  <link rel="stylesheet" href="meeting-review.css">
+  <script src="meeting-review.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 id="title">Reunião</h1>
+    <p id="status" role="status" aria-live="polite">Carregando…</p>
+    <div id="speakers"></div>
+    <div id="segments"></div>
+    <section id="evidence" hidden>
+      <h2>Consultar JEV</h2>
+      <p>Selecione um quadro e arraste sobre a área que contém apenas o nome e o indicador de fala. Confira o recorte antes de continuar.</p>
+      <label>Momento <select id="frame-select"></select></label>
+      <canvas id="frame" aria-label="Quadro da reunião para selecionar o recorte"></canvas>
+      <p>Recorte selecionado</p>
+      <canvas id="crop" aria-label="Prévia do recorte enviado"></canvas>
+      <label>Candidatos já identificados <input id="candidates" placeholder="Nome 1, Nome 2"></label>
+      <button id="jev" type="button" disabled>Revisar consulta ao JEV</button>
+      <p id="evidence-status" role="status"></p>
+    </section>
+    <button id="save" hidden>Salvar no Obsidian</button>
+    <button id="retry" hidden>Tentar novamente</button>
+    <button id="discard" hidden>Descartar reunião</button>
+    <a id="open" hidden>Abrir no Obsidian</a>
+  </main>
+</body>
+</html>

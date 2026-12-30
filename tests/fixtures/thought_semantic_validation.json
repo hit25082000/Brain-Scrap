@@ -1,0 +1,18 @@
+{
+  "description": "Casos sintéticos PT-BR definidos antes da execução; as notas e pessoas são fictícias.",
+  "initial": [
+    {"id":"papel_onboarding", "text":"Uma ideia é testar um roteiro curto. Ficou decidido manter o vídeo atual. Amanhã vou preparar a comparação. Reduzir de cinco para duas as perguntas do cadastro inicial para que mais pessoas cheguem ao primeiro uso.", "roles":["ideia","decisão","tarefa"], "targets":["Temas/Onboarding.md"], "forbidden":["Temas/Financeiro.md"]},
+    {"id":"alias", "text":"Integração de clientes: uma ideia é simplificar o primeiro acesso para novas pessoas.", "roles":["ideia"], "targets":["Temas/Onboarding.md"], "forbidden":["Temas/Financeiro.md"]},
+    {"id":"neutro", "text":"A chuva caiu na janela durante a manhã.", "roles":[], "targets":[], "no_new_theme":true},
+    {"id":"novo", "text":"Proponho estudar a fadiga de notificações em equipes distribuídas: analisar interrupções frequentes, concentrar avisos em horários definidos e medir a recuperação de foco.", "roles":["ideia"], "targets":[], "new_theme":true}
+  ],
+  "independent": [
+    {"id":"papeis", "text":"Sugiro experimentar um guia curto. Já escolhemos manter a tela azul. Na sexta vou revisar as alternativas.", "roles":["ideia","decisão","tarefa"], "targets":[], "no_new_theme":true},
+    {"id":"implicito", "text":"Diminuir os campos obrigatórios para que quem acabou de chegar consiga acessar o produto mais depressa.", "roles":["ideia"], "targets":["Temas/Onboarding.md"], "forbidden":["Temas/Financeiro.md"]},
+    {"id":"novo", "text":"A aprendizagem entre colegas remotos pode melhorar com encontros quinzenais, registro de dúvidas e acompanhamento da aplicação prática por três meses.", "roles":["ideia"], "targets":[], "new_theme":true},
+    {"id":"incidental", "text":"Vi o nome Financeiro num menu, mas proponho simplificar a entrada de clientes e reduzir as etapas do primeiro acesso.", "roles":["ideia"], "targets":["Temas/Onboarding.md"], "forbidden":["Temas/Financeiro.md"]},
+    {"id":"aberto_passado", "text":"Ainda não decidimos se haverá investimento. Ontem concluí a revisão das telas.", "roles":[], "targets":[], "no_new_theme":true},
+    {"id":"homonimos", "text":"O projeto AA precisa de mais informação antes de qualquer escolha.", "roles":[], "targets":[], "forbidden":["Projetos/Alfa.md","Projetos/Amora.md"], "no_new_theme":true},
+    {"id":"observacao", "text":"O sol iluminou a mesa durante a tarde.", "roles":[], "targets":[], "no_new_theme":true}
+  ]
+}

@@ -1,0 +1,1 @@
+recursive-include src/brain_scrap/desktop/static *.html *.css *.js

@@ -1,0 +1,5 @@
+#quick-note-form { max-width: 720px; display: grid; gap: 12px; }
+#quick-note-form textarea, #quick-note-form input { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; }
+#quick-note-form button, #quick-note-form a { justify-self: start; min-height: 44px; }
+#quick-note-form a { display: inline-flex; align-items: center; }
+#quick-note-form a[hidden] { display: none; }

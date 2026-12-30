@@ -1,0 +1,32 @@
+.speciality-fixture {
+  color: var(--accent);
+  margin: 0 0 5px;
+  font-size: 12px;
+}
+
+.speciality-card {
+  background: var(--raised);
+  border: 1px solid var(--border-strong);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.speciality-card h3 { margin: 0 0 3px; font-size: 13px; }
+.speciality-card h4 { margin: 9px 0 3px; font-size: 12px; }
+.speciality-card p, .speciality-card ul { margin: 3px 0; color: var(--muted); }
+.speciality-card ul { padding-inline-start: 18px; }
+.speciality-card button:focus-visible { outline: 2px solid var(--accent); }
+#speciality-list { max-height: none; }
+#speciality-summary:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 4px 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}

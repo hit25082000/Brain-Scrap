@@ -1,0 +1,9 @@
+{
+  "id": "brain-scrap-speciality-audition",
+  "name": "Brain-Scrap Speciality Audition",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Reads verified local Speciality Audition revisions.",
+  "author": "Brain-Scrap",
+  "isDesktopOnly": true
+}

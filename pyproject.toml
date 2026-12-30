@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brain-scrap"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["httpx", "pydantic", "pyyaml", "trafilatura", "beautifulsoup4", "markdownify>=1.2,<2", "playwright>=1.51,<2", "yt-dlp[default]>=2026.11.23", "youtube-transcript-api>=1.2,<2", "fastapi", "python-multipart", "uvicorn[standard]", "pystray", "pillow", "pypdf", "uiautomation; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "numpy>=2,<3"]
+meeting = ["faster-whisper>=1.2.1,<2", "pyannote.audio>=4.1.1,<5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["brain_scrap*"]

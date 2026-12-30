@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brain-Scrap Settings &amp; Keys</title>
+  <link rel="stylesheet" href="options.css">
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <a class="back-link" href="popup.html">← Capture inbox</a>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><span class="eyebrow">BRAIN-SCRAP / LOCAL SETTINGS</span><h1>Settings &amp; Keys</h1></div></div>
+      <p>Choose where a source lands and how Brain-Scrap turns it into a note.</p>
+    </header>
+
+    <section class="backend card" aria-labelledby="connection-title">
+      <div class="section-heading"><div><span class="eyebrow">LOCAL CONNECTION</span><h2 id="connection-title">Brain-Scrap desktop app</h2></div><span id="connection" class="connection" role="status"><i></i>Checking</span></div>
+      <div class="backend-row"><label for="backend-url">Backend URL</label><div class="inline-input"><input id="backend-url" type="url" value="http://127.0.0.1:18765"><button id="save-backend" class="button secondary" type="button">Save URL</button></div></div>
+      <p class="help">The extension talks to your local app. No content is sent to a remote Brain-Scrap server.</p>
+    </section>
+
+    <form id="settings-form">
+      <section class="card settings-card" aria-labelledby="vault-title">
+        <div class="section-heading"><div><span class="eyebrow">01 / DESTINATION</span><h2 id="vault-title">Obsidian vault</h2></div><span class="section-mark">VAULT</span></div>
+        <div class="form-grid">
+          <label class="wide">Vault path<input name="obsidian.vault_path" autocomplete="off" placeholder="Path to your Obsidian vault"></label>
+          <label>Target folder<input name="obsidian.target_folder" placeholder="Domain"></label>
+          <label>Default category<input name="obsidian.default_category" placeholder="General"></label>
+          <label>Duplicate policy<select name="obsidian.duplicate_policy"><option value="rename">Rename the new note</option><option value="overwrite">Overwrite existing note</option><option value="skip">Skip duplicate</option></select></label>
+          <div class="toggle-stack wide">
+            <label class="toggle"><input type="checkbox" name="obsidian.auto_organize_categories"><span><strong>Organize by category</strong><small>Place notes under category folders when available.</small></span></label>
+            <label class="toggle"><input type="checkbox" name="obsidian.allow_new_categories"><span><strong>Allow new categories</strong><small>Let the formatter create a category when none fits.</small></span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card settings-card" aria-labelledby="scraping-title">
+        <div class="section-heading"><div><span class="eyebrow">02 / SOURCE MATERIAL</span><h2 id="scraping-title">Scraping</h2></div><span class="section-mark">APIFY</span></div>
+        <label class="toggle compact"><input type="checkbox" name="apify.enabled"><span><strong>Use Apify actors</strong><small>Collect source content with configured actors.</small></span></label>
+        <div class="form-grid actors-grid">
+          <label>X actor ID<input name="apify.x_actor" placeholder="apidojo/tweet-scraper"></label>
+          <label>YouTube actor ID<input name="apify.youtube_actor" placeholder="streamers/youtube-scraper"></label>
+          <label class="wide">Web actor ID<input name="apify.web_actor" placeholder="apify/website-content-crawler"></label>
+          <div class="toggle-stack wide">
+            <label class="toggle"><input type="checkbox" name="apify.use_for_youtube"><span><strong>Use Apify for YouTube</strong><small>When off, use the local YouTube route and transcription settings.</small></span></label>
+            <label class="toggle"><input type="checkbox" name="apify.fallback_without_apify"><span><strong>Allow fallback without Apify</strong><small>Try available extraction paths when an actor is unavailable.</small></span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card settings-card" aria-labelledby="transcription-title">
+        <div class="section-heading"><div><span class="eyebrow">03 / SPOKEN SOURCES</span><h2 id="transcription-title">Transcription</h2></div><span class="section-mark">VOICE</span></div>
+        <div class="form-grid">
+          <label>Provider<select name="transcription.provider"><option value="gemini">Gemini</option><option value="openai">OpenAI</option><option value="groq">Groq</option><option value="faster-whisper">Local · Faster Whisper</option></select></label>
+          <label>Model<input name="transcription.model" placeholder="gemini-2.5-flash-lite"></label>
+          <label class="wide">Transcription mode<select name="transcription.mode"><option value="captions_first">Use captions first, transcribe if needed</option><option value="always_transcribe">Always transcribe</option></select></label>
+        </div>
+      </section>
+
+      <section class="card settings-card" aria-labelledby="formatter-title">
+        <div class="section-heading"><div><span class="eyebrow">04 / NOTE SHAPING</span><h2 id="formatter-title">Notas do Obsidian</h2></div><span class="section-mark">FORMAT</span></div>
+        <div class="form-grid">
+          <label>Provider<select name="formatter.provider"><option value="openai">OpenAI</option><option value="gemini">Gemini</option><option value="groq">Groq</option><option value="openrouter">OpenRouter</option></select></label>
+          <label>Model<input name="formatter.model" placeholder="gpt-6.1-terra"></label>
+          <label class="wide">Decisor da OpenAI<input name="formatter.decision_model" placeholder="gpt-6-luna"></label>
+          <label class="wide">Output language<input name="formatter.output_language" placeholder="auto"></label>
+          <label class="toggle wide"><input type="checkbox" name="formatter.include_wikilinks"><span><strong>Include Obsidian wikilinks</strong><small>Link related concepts in the saved note.</small></span></label>
+        </div>
+      </section>
+
+      <section class="card settings-card" aria-labelledby="keys-title">
+        <div class="section-heading"><div><span class="eyebrow">05 / LOCAL CREDENTIALS</span><h2 id="keys-title">Encrypted API keys</h2></div><span class="section-mark">DPAPI</span></div>
+        <p class="help">Key values stay hidden. The desktop app stores saved keys encrypted with Windows DPAPI; the extension only receives each key’s configured status.</p>
+        <div id="keys-list" class="keys-list"><p class="loading">Checking configured keys…</p></div>
+      </section>
+
+      <div class="form-actions"><p id="notice" role="status" aria-live="polite"></p><button class="button primary" type="submit">Save settings</button></div>
+    </form>
+
+    <section class="test-panel" aria-label="Connection test"><div><strong>Ready to capture?</strong><p>Check that scraping, transcription, and note storage are connected.</p></div><button id="test-setup" class="button secondary" type="button">Test Setup</button></section>
+    <footer>Brain-Scrap · Your sources stay in your local workspace.</footer>
+  </main>
+</body>
+</html>

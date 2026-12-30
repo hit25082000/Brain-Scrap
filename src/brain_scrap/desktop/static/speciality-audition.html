@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Biblioteca de especialidades · Brain-Scrap</title>
+ <link rel="stylesheet" href="/static/speciality-audition.css?v=2">
+ <script src="/static/speciality-library.js?v=2" defer></script>
+ <script src="/static/speciality-audition.js" defer></script>
+</head>
+<body>
+<main>
+ <div class="topline">
+  <a href="/">← Brain-Scrap</a>
+  <a href="#configuration">Configurar cofre</a>
+ </div>
+ <header>
+  <div>
+   <p id="fixture" class="fixture" hidden>Prévia · Cofre descartável com notas fictícias</p>
+   <h1>Biblioteca de especialidades</h1>
+   <p id="status" role="status">Carregando…</p>
+  </div>
+  <div id="organization-actions" class="actions" hidden>
+   <button id="undo" disabled>Desfazer lote</button>
+   <button id="reorganize" class="primary">Reorganizar notas</button>
+  </div>
+ </header>
+ <nav id="workspace" aria-label="Biblioteca" hidden>
+  <button id="open-shelf" aria-pressed="true">Estante</button>
+  <button id="open-review" aria-pressed="false">Revisar notas <span id="pending-count"></span></button>
+  <button id="open-rules" aria-pressed="false">Regras de revisão</button>
+  <button id="analyze">Analisar agora</button>
+ </nav>
+ <div id="overview" hidden>
+  <div><strong id="note-count"></strong><span id="category-count"></span></div>
+  <div>
+   <strong id="repeat-count"></strong><span id="passage-count"></span>
+   <meter id="repeated-share" min="0" max="1" value="0" aria-label="Proporção de trechos repetidos"></meter>
+  </div>
+  <button id="open-removed"><strong id="removed-count"></strong><span id="removed-reason"></span></button>
+ </div>
+ <div id="shelf">
+  <div class="library-tools">
+   <label class="library-search"><span>Buscar na estante</span>
+    <input id="library-query" type="search" placeholder="Título da especialidade ou da nota" maxlength="110">
+   </label>
+   <button id="create-book" class="primary">Criar</button>
+   <button id="discover-books">Descobrir</button>
+  </div>
+  <div id="discovery-progress" class="actions" hidden>
+   <p id="discovery-status" role="status"></p>
+   <button id="discover-sol" hidden>Analisar com Sol</button>
+  </div>
+  <p id="library-count" role="status"></p>
+  <div id="topics" class="shelf" aria-label="Livros"></div>
+  <nav id="library-pages" class="actions" aria-label="Páginas da estante" hidden>
+   <button id="library-prev">Anterior</button><button id="library-next">Próxima</button>
+  </nav>
+ </div>
+ <div id="reader" hidden>
+  <button id="reader-back">← Voltar à estante</button>
+  <div id="book-content"></div>
+ </div>
+ <dialog id="organization-dialog" aria-labelledby="organization-title">
+  <h2 id="organization-title">Reorganizar notas</h2>
+  <label>Como agrupar
+   <select id="group-mode">
+    <option value="topic">Por assunto e regras</option>
+    <option value="category">Pelas categorias originais</option>
+    <option value="folder">Pelas pastas</option>
+   </select>
+  </label>
+  <p id="organization-result" role="status"></p>
+  <div id="changes"></div>
+  <p>O lote altera a estante. Você pode desfazê-lo sem mudar os arquivos do Obsidian.</p>
+  <div class="actions">
+   <button id="cancel-organization">Cancelar</button>
+   <button id="apply-organization" class="primary" disabled>Aplicar lote</button>
+  </div>
+ </dialog>
+ <dialog id="source-dialog" aria-labelledby="source-title">
+  <div class="section-heading">
+   <h2 id="source-title">Conferir nota</h2>
+   <button id="close-source">Fechar</button>
+  </div>
+  <div id="source-content"></div>
+ </dialog>
+ <dialog id="approval-dialog" aria-labelledby="approval-title">
+  <h2 id="approval-title">Remover da Biblioteca</h2>
+  <p>Os arquivos originais ficam no Obsidian. Você pode restaurar as notas na aba Removidas.</p>
+  <ul id="approval-list"></ul>
+  <p id="approval-error" role="status"></p>
+  <div class="actions">
+   <button id="cancel-approval">Cancelar</button>
+   <button id="approve-removal" class="primary">Aprovar remoção</button>
+  </div>
+ </dialog>
+ <dialog id="create-dialog">
+  <h2>Criar especialidade</h2>
+  <form id="create-form">
+   <label>Título <input id="create-title" maxlength="110" required></label>
+   <p id="create-error" role="status"></p>
+   <div class="actions">
+    <button type="button" id="create-cancel">Cancelar</button>
+    <button class="primary" type="submit">Criar nota</button>
+   </div>
+  </form>
+ </dialog>
+ <details id="curation">
+  <summary>Curadoria e ajustes</summary>
+  <div id="review-section">
+  <div class="actions review-tools">
+   <button id="run">Executar agora</button>
+   <button id="stop">Pausar</button>
+   <button id="resume">Retomar</button>
+  </div>
+ <section id="note-review" hidden>
+  <div class="section-heading">
+   <h2>Revisão de notas</h2>
+   <p id="review-date"></p>
+  </div>
+  <nav id="review-filters" aria-label="Estado da revisão">
+   <button data-review="pending" aria-pressed="true">Pendentes</button>
+   <button data-review="removed" aria-pressed="false">Removidas</button>
+   <button data-review="kept" aria-pressed="false">Mantidas</button>
+  </nav>
+  <div id="selection" class="actions" hidden>
+   <label class="check"><input id="select-page" type="checkbox"> Selecionar página</label>
+   <button id="keep-selection" disabled>Manter</button>
+   <button id="remove-selection" disabled>Aprovar remoção</button>
+  </div>
+  <div id="review-list" aria-live="polite"></div>
+  <nav id="queue-pages" class="actions" aria-label="Mais notas" hidden>
+   <button id="queue-prev">Anterior</button>
+   <span id="queue-page"></span>
+   <button id="queue-next">Próxima</button>
+  </nav>
+ </section>
+ <section>
+  <div class="section-heading">
+  <h2>Última análise</h2>
+   <p id="next-run"></p>
+  </div>
+  <div id="cycle" aria-live="polite"></div>
+ </section>
+ <section>
+  <h2>Sugestões da rotina</h2>
+  <div id="proposals" aria-live="polite"></div>
+ </section>
+  <dialog id="batch-dialog">
+   <h2>Revisar envio à assinatura</h2>
+   <p id="batch-mode"></p>
+   <pre id="batch-payload"></pre>
+   <form method="dialog" class="actions">
+    <button value="cancel">Cancelar</button><button value="authorize">Autorizar este lote</button>
+   </form>
+  </dialog>
+ <section id="legacy-cleanup">
+  <h2>Limpeza individual</h2>
+  <div id="cleanup"></div>
+ </section>
+ <nav id="review-pagination" class="actions" aria-label="Páginas da revisão" hidden>
+  <button id="previous-review">Anterior</button><span id="review-page"></span><button id="next-review">Próxima</button>
+ </nav>
+ </div>
+ <details id="configuration" class="configuration">
+  <summary>Configuração do cofre</summary>
+  <form id="settings">
+   <fieldset id="schedule">
+    <legend>Quando analisar</legend>
+    <div class="schedule-fields">
+     <label>Frequência
+      <select id="frequency">
+       <option value="manual">Manual</option>
+       <option value="daily">Diária</option>
+       <option value="weekly">Semanal</option>
+      </select>
+     </label>
+     <label id="weekday-field" hidden>Dia
+      <select id="weekday">
+       <option value="0">Segunda-feira</option><option value="1">Terça-feira</option>
+       <option value="2">Quarta-feira</option><option value="3">Quinta-feira</option>
+       <option value="4">Sexta-feira</option><option value="5">Sábado</option><option value="6">Domingo</option>
+      </select>
+     </label>
+     <label id="time-field" hidden>Horário local <input id="review-time" type="time" required value="09:00"></label>
+    </div>
+    <p id="schedule-info"></p>
+   </fieldset>
+   <fieldset id="review-rules">
+    <legend>O que levar para revisão</legend>
+    <label class="check"><input id="rule-duplicates" type="checkbox"> Notas com o mesmo texto de origem</label>
+    <label class="check"><input id="rule-weak" type="checkbox"> Possível ruído ou leitura parcial</label>
+    <label class="check"><input id="rule-empty" type="checkbox"> Notas sem conteúdo legível</label>
+    <p>Você decide quais notas remover da Biblioteca.</p>
+   </fieldset>
+   <fieldset id="topic-rules">
+    <legend>Regras por assunto</legend>
+    <p>Ao reorganizar por assunto, vale a primeira regra que encontrar uma das expressões no título, nas tags ou no resumo.</p>
+    <div id="label-rules"></div>
+    <button type="button" id="add-rule">Adicionar regra</button>
+   </fieldset>
+   <details id="scope-fields">
+    <summary>Pastas do Obsidian</summary>
+    <p id="vault"></p>
+    <label>Pastas incluídas, uma por linha <textarea id="includes" rows="3" placeholder="Estudos"></textarea></label>
+    <label>Pastas excluídas, uma por linha <textarea id="excludes" rows="2"></textarea></label>
+    <label id="inspect-field" class="check"><input id="inspect-links" type="checkbox"> Autorizar conferência local de vínculos no cofre inteiro</label>
+    <p id="viewer"></p>
+   </details>
+   <div class="actions">
+    <button class="primary" type="submit">Salvar configuração</button>
+    <span id="rules-status" role="status"></span>
+   </div>
+  </form>
+ </details>
+ </details>
+</main>
+</body>
+</html>

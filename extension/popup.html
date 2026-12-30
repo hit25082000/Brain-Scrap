@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brain-Scrap Capture</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="speciality-cards.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>Brain-Scrap</strong>
+          <span>SECOND BRAIN CAPTURE</span>
+        </div>
+      </div>
+      <span id="connection" class="connection" role="status"><i></i><span>Checking</span></span>
+    </header>
+
+    <div id="offline" class="offline" role="status" hidden>
+      <span>Brain-Scrap is offline. Start the desktop app to capture sources.</span>
+      <button id="start-app" class="button secondary" type="button">
+        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v10"/>
+          <path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>
+        </svg>
+        <span class="btn-label">Start Brain-Scrap App</span>
+      </button>
+      <span id="native-hint" class="native-hint" hidden>Native host not registered? Run Install Extension Auto-Launch.bat.</span>
+    </div>
+
+    <section class="capture-zone" aria-labelledby="capture-heading">
+      <div class="capture-header">
+        <div class="section-label">CURRENT SOURCE</div>
+        <h1 id="capture-heading">Keep this source.</h1>
+        <p id="active-url" class="source-url">Checking active tab…</p>
+      </div>
+
+      <div class="note-field">
+        <div class="note-header">
+          <label for="capture-note">Note <span class="note-optional">(optional)</span></label>
+          <span class="note-hint">Auto-formatted on save</span>
+        </div>
+        <textarea id="capture-note" rows="2" placeholder="Add a quick note or context for this capture…"></textarea>
+      </div>
+
+      <button id="capture-page" class="button primary" type="button">
+        <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+          <line x1="12" x2="12" y1="7" y2="13"/>
+          <line x1="15" x2="9" y1="10" y2="10"/>
+        </svg>
+        <span class="btn-label">Capture This Page</span>
+      </button>
+
+      <div class="secondary-actions" role="group" aria-label="Secondary capture actions">
+        <button id="quick-note" class="button secondary action-tile" type="button">Nota rápida</button>
+        <button id="choose-capture" class="button secondary action-tile" type="button" title="Markdown e design · Escolher captura" aria-label="Markdown e design · Escolher captura">
+          <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="7" x="3" y="3" rx="1"/>
+            <rect width="9" height="7" x="3" y="14" rx="1"/>
+            <rect width="5" height="7" x="16" y="14" rx="1"/>
+          </svg>
+          <span class="btn-label">Escolher</span>
+        </button>
+
+        <button id="quick-transcript" class="button secondary action-tile" type="button" title="Transcrição rápida" aria-label="Transcrição rápida">
+          <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 10v3"/>
+            <path d="M6 6v11"/>
+            <path d="M10 3v18"/>
+            <path d="M14 8v7"/>
+            <path d="M18 5v13"/>
+            <path d="M22 10v3"/>
+          </svg>
+          <span class="btn-label">Transcrição</span>
+        </button>
+
+        <button id="capture-visible" class="button secondary action-tile" type="button" title="Capture visible text" aria-label="Capture visible text">
+          <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+            <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+            <path d="M7 8h8"/>
+            <path d="M7 12h10"/>
+            <path d="M7 16h6"/>
+          </svg>
+          <span class="btn-label">Visible text</span>
+        </button>
+
+        <button id="meeting-start" class="button secondary action-tile meeting-tile" type="button" title="Gravar reunião" aria-label="Gravar reunião" disabled>
+          <span class="meet-indicator" aria-hidden="true"></span>
+          <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+          <span class="btn-label">Reunião</span>
+        </button>
+      </div>
+
+      <p class="capture-footnote">Visible text may be sent to your configured AI formatter.</p>
+    </section>
+
+    <section id="meeting-panel" class="meeting-strip" aria-labelledby="meeting-heading" hidden>
+      <div class="meeting-strip-head">
+        <div class="meeting-strip-title">
+          <span class="meeting-pulse" aria-hidden="true"></span>
+          <h2 id="meeting-heading">Google Meet</h2>
+        </div>
+        <p id="meeting-status" class="meeting-status" role="status">Verificando gravação…</p>
+      </div>
+      <p class="meeting-note">Microfone separado do Meet · Ao parar, o áudio será enviado à OpenAI e ao Gemini (as APIs podem gerar custos).</p>
+      <div class="meeting-controls">
+        <button id="meeting-mute" class="button secondary compact-btn" type="button" title="Silenciar microfone" aria-label="Silenciar microfone" hidden>
+          <svg class="icon icon-mic-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="2" x2="22" y1="2" y2="22"/>
+            <path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/>
+            <path d="M5 10v2a7 7 0 0 0 12 5"/>
+            <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/>
+            <path d="M9 9v3a3 3 0 0 0 5.12 2.12"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+          <svg class="icon icon-mic-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+          <span class="btn-label">Silenciar microfone</span>
+        </button>
+
+        <button id="meeting-stop" class="button secondary compact-btn danger-btn" type="button" title="Parar e transcrever" aria-label="Parar e transcrever" hidden>
+          <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="12" height="12" x="6" y="6" rx="2"/>
+          </svg>
+          <span class="btn-label">Parar e transcrever</span>
+        </button>
+
+        <button id="meeting-retry" class="button secondary compact-btn warning-btn" type="button" title="Reenviar gravação" aria-label="Reenviar gravação" hidden>
+          <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+            <path d="M21 3v5h-5"/>
+          </svg>
+          <span class="btn-label">Reenviar gravação</span>
+        </button>
+      </div>
+    </section>
+
+    <form id="manual-form" class="manual-form">
+      <label for="manual-url">Capture another link</label>
+      <div class="input-row">
+        <input id="manual-url" type="url" placeholder="Paste an article or video URL" required>
+        <button class="button secondary manual-submit" type="submit" title="Save link" aria-label="Save link">
+          <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <span class="btn-label">Save link</span>
+        </button>
+      </div>
+    </form>
+
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+    <section class="recent-section" aria-labelledby="speciality-heading" lang="pt-BR">
+      <div class="section-heading">
+        <h2 id="speciality-heading">Biblioteca de especialidades</h2>
+        <a id="speciality-manage" class="text-button" target="_blank" rel="noopener noreferrer" hidden>Gerenciar</a>
+      </div>
+      <p id="speciality-fixture" class="speciality-fixture" hidden>Prévia · Notas fictícias</p>
+      <div id="speciality-summary" hidden></div>
+      <div id="speciality-list" class="recent-list" aria-live="polite"><p class="empty">Carregando sugestões…</p></div>
+      <button id="speciality-more" class="text-button" type="button" hidden>Mais sugestões</button>
+    </section>
+
+    <section class="recent-section" aria-labelledby="recent-heading">
+      <div class="section-heading">
+        <h2 id="recent-heading">Recent Captures</h2>
+        <button id="refresh" class="text-button" type="button" title="Refresh recent captures" aria-label="Refresh recent captures">
+          <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+            <path d="M21 3v5h-5"/>
+          </svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+      <div id="recent-list" class="recent-list" aria-live="polite"><p class="empty">Loading your capture history…</p></div>
+    </section>
+
+    <footer class="footer-links">
+      <a href="options.html" target="_blank">
+        <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="21" x2="14" y1="4" y2="4"/>
+          <line x1="10" x2="3" y1="4" y2="4"/>
+          <line x1="21" x2="12" y1="12" y2="12"/>
+          <line x1="8" x2="3" y1="12" y2="12"/>
+          <line x1="21" x2="16" y1="20" y2="20"/>
+          <line x1="12" x2="3" y1="20" y2="20"/>
+          <line x1="14" x2="14" y1="2" y2="6"/>
+          <line x1="8" x2="8" y1="10" y2="14"/>
+          <line x1="16" x2="16" y1="18" y2="22"/>
+        </svg>
+        <span>Settings &amp; Keys</span>
+      </a>
+      <a id="web-app" href="http://127.0.0.1:18765" target="_blank">
+        <span>Open Local Web App</span>
+        <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6"/>
+          <path d="M10 14 21 3"/>
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        </svg>
+      </a>
+    </footer>
+  </main>
+</body>
+</html>

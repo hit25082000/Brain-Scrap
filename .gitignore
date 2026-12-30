@@ -1,0 +1,14 @@
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+*.db
+.env
+build/
+dist/
+*.egg-info/
+native/explorer_command/bin/
+*.msix
+*.pfx
+*.pem
+*.log
